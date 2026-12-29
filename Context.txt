@@ -1,0 +1,173 @@
+KolarKhosha — Phase 1, 2 & 3 Summary
+Source brief: G:\KolarKhosha\MainPrompt.txt
+Design authority: G:\KolarKhosha\References\kolarkhosha_design_system.md and the four reference screens (storefront_outfit_generator/, color_harmony_outfit_studio/, product_catalog_filters/, seller_admin_dashboard/)
+
+======================================================================
+PHASE 1: PLANNING & QUESTIONING (/grill-me) — COMPLETED
+======================================================================
+
+Locked decisions from user feedback:
+
+1. Brand & Visuals
+   - Use the exact reference design system tokens as-is (no palette or typography changes).
+   - Light mode default only; dark tokens remain defined as an unused secondary token reference.
+   - Palette: surface #FDF9F3 (low #F7F3ED, container #F1EDE7, lowest #FFFFFF), ink/border #1C1C18, muted text #59413C, primary Kantha Vermilion #96230E (container #B83B24, tint #FEDBD4), secondary/accent Turmeric Peel #F59E0B / #FEA619 (text #855300), tertiary Kantha Indigo #00547A (container #006D9D), status Success #15803D / Warning #B45309 / Error #BA1A1A.
+   - Typography: Unbounded (600/700, tight negative tracking) display/headlines; Inter (400 body, 600 labels/CTAs); IBM Plex Mono (500, uppercase hex tags, order IDs, stock, tabular-nums).
+   - Borders/shadows/shapes: 2px solid #1C1C18 ink borders, crisp 4px 4px 0 0 #1C1C18 offset hard shadows on cards and CTAs; never blurry drop shadows or backdrop-blur. 16px card radius, 9999px pill buttons/nav/chips, 8px-12px concentric inner corners; 1360px max-width, 12-column grid, 24px gutters, 32px margins, 4px base spacing.
+   - Imagery: copy and reuse the local PNGs bundled in References/*/images/ (hero 1376x768, product portraits 896x1200, square 1024x1024) into the app's public assets. Offline-safe; do not depend on the remote Googleusercontent URLs in the reference HTML.
+   - Currency: BDT ৳ (overrides the design system's $ USD), converted at ৳120 per USD, rounded: $34 -> ৳4,100, $54 -> ৳6,500, $62 -> ৳7,400, $64 -> ৳7,700, $68 -> ৳8,200, $78 -> ৳9,400. Catalog price slider range ৳3,000-৳12,000. All prices, totals, and KPI figures use ৳ with tabular-nums.
+
+2. Headline Feature Scope (FitBuilder Color-Harmony Outfit Engine)
+   - Client-side dominant hex extraction via HTML5 Canvas k-means (downsample, cluster, pick dominant cluster; ignore near-white/transparent background noise). Instant and private, no server compute.
+   - Uploaded closet photo storage: StorageService provider interface (upload / getUrl / delete) with local disk fallback in server/uploads/ plus .env placeholders for cloud credentials (S3/Cloudinary-style stub), so FitBuilder works offline.
+   - Real color theory using HSL: Complementary (~180 deg), Analogous (~ +/-30 deg), Monochrome (same hue, varied lightness/saturation). Score catalog bottoms, shoes, and accessories by hue/lightness/chroma distance; display match percentage, hex swatches, and a plain-English reason.
+   - Users can start from a catalog base product or upload a photo they own, swap individual pieces, and add the complete outfit to the cart in one click.
+
+3. Payments & Messaging
+   - Checkout: simulated sandbox payment gateway (shipping details form, card validation, realistic success/failure states, receipt, order creation; no live API keys or real charges).
+   - Real-time chat: Socket.io WebSockets with JWT cookie handshake, thread rooms, presence/unread badge, and persisted message history in SQLite.
+
+4. Data & Auth
+   - Database: SQLite via Node 26 built-in node:sqlite (verified working on this machine; no native compilation, no external DB service).
+   - Runtime environment: Node v26.15.1, npm 11.21.3; Python is NOT on PATH.
+   - Auth: bcrypt password hashing, signed JWT in httpOnly SameSite=Lax cookie, Zod input validation, role-based access control.
+   - Roles: THREE distinct roles — customer, seller, admin (user chose separate admin and seller). Customer shops; seller manages inventory, orders, and buyer chats; admin has full access including user management.
+   - Seed data: 7 core reference products + ~13 additional Gen-Z / Nokshi Kantha streetwear products with accurate dominant hex tags, sample orders and buyer inquiries.
+   - Default test credentials: customer@kolarkhosha.test, seller@kolarkhosha.test, admin@kolarkhosha.test — all with password Kantha2026!
+
+Reference catalog (7 core SKUs, exact hex from References):
+   - Kantha Overshirt / #B83B24 / ৳6,500 / tops
+   - Turmeric Jacket / #F59E0B / ৳9,400 / tops
+   - Forest Leaf Hoodie / #14532D / ৳7,400 / tops
+   - Indigo Cargo / #00547A / ৳8,200 / bottoms
+   - Ecru Trousers / #E6E2DC / ৳7,700 / bottoms
+   - Peel Kicks / #FDF9F3 / ৳6,500 / footwear
+   - Nokshi Peel Tote / #F1EDE7 / ৳4,100 / accessories
+
+======================================================================
+PHASE 2: FULL-STACK CHECKLIST & STACK RECOMMENDATION — COMPLETED
+======================================================================
+
+Three alternatives were presented and compared on pros, cons, real-time chat support, color-extraction ease, and local setup speed:
+   A. React + Vite + Node/Express + SQLite                     [SELECTED]
+   B. Next.js Full-Stack + SQLite (custom server needed for Socket.io)
+   C. FastAPI + React/Vite + SQLite (requires Python install on this machine)
+
+User selected Option A: React + Vite + Express + SQLite, and approved the full 9-part build checklist.
+
+Approved architecture:
+   - client/ : Vite + React + Tailwind CSS, Google Fonts (Unbounded, Inter, IBM Plex Mono), Material Symbols Outlined icons.
+   - server/ : Express + Socket.io + node:sqlite, REST API under /api, Socket.io on the same HTTP server.
+   - Root package.json with concurrently-driven `npm run dev`, .env.example, README.md.
+
+Approved Full-Stack Build Checklist:
+
+1. Project Setup & Design System
+   - Scaffold root package.json, client/ and server/, .env.example, README.md, single npm run dev.
+   - Tailwind config copied verbatim from kolarkhosha_design_system.md (colors, fonts, type scale, 4px spacing, radii, shadows, transition durations/easings).
+   - Copy local reference PNGs into client/public/images/ and map the 7 core products to their exact hex tags.
+   - Shared shell: top pill nav (Storefront, Outfit Studio, Catalog, Seller Hub + Orders, Chat, Profile, Bag), footer, drawers/modals, banana-peel logo SVG. Desktop-first, responsive on mobile.
+
+2. Database Schema & Seed Data
+   - Tables: users, products (dominant_hex, category, price_bdt, rating, stock, image_url), carts/cart_items, orders/order_items (status timeline), messages, uploads.
+   - Idempotent server/scripts/seed.js and backup.js: 7 reference SKUs + ~13 extras with hand-verified dominant hex; 3 users (customer, seller, admin); sample orders (e.g. ORD-8841) and buyer inquiries.
+
+3. Auth & RBAC Middleware
+   - POST /api/auth/register | login | logout | me; bcrypt hashing; JWT in httpOnly SameSite=Lax cookie; Zod validation.
+   - requireAuth and requireRole('admin'|'seller') middleware; profile management; role-aware navigation gating.
+
+4. Product Catalog, Search & Filters
+   - GET /api/products?q=&category=&maxPrice=&minRating= backed by parameterized SQL; search matches name, description, and hex code.
+   - Catalog screen mirroring References/product_catalog_filters/code.html: sidebar category chips, BDT max-price slider, 4.9-star toggle, result count, product cards with mono hex tag, Add to Bag, Match -> FitBuilder.
+
+5. FitBuilder Color-Harmony Engine
+   - 2-step studio mirroring References/color_harmony_outfit_studio/code.html: pick a catalog base piece or upload a closet photo.
+   - Client-side Canvas k-means dominant-color extraction with live #HEX readout and swatches.
+   - Real HSL color theory: Complementary, Analogous, Monochrome; rank every catalog bottom, shoe, and accessory with match score and reason; swap individual slots; Add Full Fit adds the whole outfit to the cart in one action.
+   - Uploads go through StorageService (local server/uploads/ fallback, .env cloud placeholders) and return a served URL.
+
+6. Cart, Checkout & Order Tracking
+   - GET/POST/PATCH/DELETE /api/cart with quantity updates and dynamic BDT totals; cart drawer + badge count.
+   - Checkout shipping form + simulated sandbox payment (card validation, success/failure states, receipt); creates order, decrements stock, clears cart.
+   - Order history with Placed -> Packed -> Shipped -> Delivered tracker and mono ORD-#### IDs.
+
+7. Admin/Seller Inventory Dashboard
+   - Mirror References/seller_admin_dashboard/code.html: sidebar (Inventory / Orders / Messages), KPI cards (revenue, FitBuilder conversion, stock alerts), inventory table with +5 Stock, edit, delete, Add New Drop modal (name, hex, stock, price, category, image).
+   - GET/POST/PATCH/DELETE /api/admin/products and PATCH /api/admin/orders/:id/status, restricted to admin/seller.
+
+8. Real-Time Buyer-Seller Chat
+   - Socket.io on Express with JWT cookie handshake; rooms per buyer<->seller/support thread; persisted messages in SQLite; REST history endpoint.
+   - Buyer chat drawer + Seller Hub "Buyer Inquiries" panel live-update; role-based thread list and unread badge.
+
+9. Security, Error Handling & Verification Tests
+   - Helmet, scoped CORS, rate-limited auth, parameterized SQL, upload MIME/size validation, sanitized rendering, global error handler and client error boundaries/empty states.
+   - Build check (npm run build), server start, scripted end-to-end smoke tests: login/RBAC, search/filter, FitBuilder hex + match algorithm, cart/checkout/stock decrement, order tracking, admin CRUD, Socket.io message round-trip.
+   - Zero console/build errors; dev servers running with localhost URLs and seeded credentials documented.
+
+======================================================================
+PHASE 3: BUILD — COMPLETED
+======================================================================
+
+Implemented in G:\KolarKhosha:
+   - client/ : React + Vite + Tailwind frontend with exact design tokens, Storefront, Outfit Studio (FitBuilder), Catalog, Seller Hub, Orders, Checkout, shared shell/drawers, local PNGs + generated offline SVG flat-lays.
+   - server/ : Express + Socket.io + node:sqlite, auth/RBAC, products + /api/products/fit/match, cart, orders/checkout, admin CRUD, messages, uploads, seed/backup/generate-assets/smoke scripts.
+   - shared/ : colorTheory.js (HSL Complementary/Analogous/Monochrome scoring) and format.js (BDT formatting, statuses).
+   - .env.example + .env, README.md, .gitignore, package.json.
+
+Verification:
+   - npm run build : succeeded with 0 errors.
+   - npm run test:smoke : 60/60 checks passed across login, RBAC, search/filter, FitBuilder 3 modes, cart/totals, sandbox checkout + failure + stock decrement, order tracking, admin CRUD/fulfillment, Socket.io chat, and upload/profile.
+   - npm audit : 0 vulnerabilities.
+   - Dev servers running: http://localhost:5173 (web) and http://localhost:4000 (API + Socket.io).
+
+Phase 4 handover: URLs, demo credentials, and restart/re-seed commands are in README.md.
+
+======================================================================
+PHASE 5: COMPLETED — THREE-DASHBOARD ROLE SEPARATION
+======================================================================
+User-approved direction: shared store inventory (no seller_id), custom SVG charts,
+~30 days of deterministic seeded orders, seller read-only storefront/catalog/studio preview.
+
+Implemented:
+  - Backend: /api/seller/* (seller+admin sales stats, charts, products sold + live stock,
+    shared inventory CRUD, fulfillment), /api/admin/* (admin-only global analytics, users &
+    role management with last-admin guard, shared inventory CRUD); requireCustomer on /api/cart
+    and POST /api/orders; analytics.js + inventory.js; extra DB indexes.
+  - Seed: 9 users, 20 products, 38 orders across 30 days (৳749,060 30-day revenue, 105 units
+    sold, 27/30 active days), 2 chat threads; live DB re-seeded with `npm run seed -- --force`.
+  - Frontend: role-guarded hash routes (#/customer, #/seller, #/admin), role-specific Shell nav,
+    read-only preview for seller/admin (no bag / Add to Bag / checkout / uploads), customer-only
+    bag dashboard, seller performance dashboard with products sold + stock + charts, admin
+    command center with global charts and user role management, custom tactile SVG chart library.
+
+Verification:
+  - npm run build      -> 0 errors (74 modules).
+  - npm run test:smoke -> 80/80 checks passed (role isolation, chart data, admin role guards).
+  - npm audit          -> 0 vulnerabilities.
+  - Live HTTP checks   -> :5173 200, /api/health 200, 20 products, role boundary matrix verified.
+  - Final URLs & credentials: Credentials.txt; detailed handoff: Build.txt.
+
+======================================================================
+PHASE 6: COMPLETED — MOREAPPARELS CATALOG EXPANSION
+======================================================================
+User added References/MoreApparels (code.html + screen.png) and asked to add
+the new clothes and populate blank placeholder slates.
+
+Implemented:
+  - server/scripts/extract-more-apparels.js (NEW): pure-Node PNG decoder/cropper
+    (zero image dependencies) extracts 13 real garment photos from the 1280x3620
+    reference screenshot, clears the overlaid hex badges, writes client/public/images/*.png.
+  - server/scripts/generate-assets.js: added bespoke SVG flat-lay silhouettes
+    (beanie, crossbody, socks) for the 3 new accessories without photos in the screen.
+  - server/seed.js: added MORE_APPAREL_PRODUCTS (16 new garments with exact names,
+    categories, hex, ratings, and BDT prices = reference USD x 120); catalog now 36 SKUs.
+  - package.json: gen:assets now runs generate-assets.js + extract-more-apparels.js;
+    added npm run extract:apparels.
+  - Live DB re-seeded (`npm run seed -- --force`); smoke.js updated to 36 products.
+
+Verification:
+  - npm run build: 0 errors; npm run test:smoke: 80/80 passed; npm audit: 0 vulnerabilities.
+  - All 36 product images verified HTTP 200 and non-blank (12 tops, 11 bottoms,
+    6 footwear, 7 accessories).
+
+

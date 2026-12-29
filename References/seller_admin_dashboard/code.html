@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller &amp; Admin Dashboard — KolarKhosha</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F59E0B',
+        'on-accent': '#1C1C18',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'ink-border': '#1C1C18',
+        'light-primary': '#96230E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B83B24',
+        'light-on-primary-container': '#FFDFD8',
+        'light-secondary': '#855300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA619',
+        'light-on-secondary-container': '#684000',
+        'light-tertiary': '#00547A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006D9D',
+        'light-on-tertiary-container': '#CFE9FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FDF9F3',
+        'light-surface-dim': '#DDDAD4',
+        'light-surface-bright': '#FDF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE7',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E6E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#FEDBD4',
+        'light-on-surface-variant': '#59413C',
+        'light-outline': '#8C716B',
+        'light-outline-variant': '#E0BFB8',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F4F0EA',
+        'light-inverse-primary': '#FFB4A5',
+        'dark-primary': '#FFB4A5',
+        'dark-on-primary': '#650B00',
+        'dark-primary-container': '#B83B24',
+        'dark-on-primary-container': '#FFDFD8',
+        'dark-secondary': '#FFB95F',
+        'dark-on-secondary': '#472A00',
+        'dark-secondary-container': '#EE9800',
+        'dark-on-secondary-container': '#5B3800',
+        'dark-tertiary': '#8ACEFF',
+        'dark-on-tertiary': '#00344E',
+        'dark-tertiary-container': '#006D9D',
+        'dark-on-tertiary-container': '#CFE9FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E6E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0F0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2B2A26',
+        'dark-surface-container-highest': '#363531',
+        'dark-on-surface': '#E6E2DC',
+        'dark-surface-variant': '#59413C',
+        'dark-on-surface-variant': '#E0BFB8',
+        'dark-outline': '#A88A84',
+        'dark-outline-variant': '#59413C',
+        'dark-inverse-surface': '#E6E2DC',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#AC331D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Unbounded"', 'sans-serif'],
+        'headline': ['"Unbounded"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Seller Sidebar -->
+  <aside class="min-h-[1024px] w-64 shrink-0 bg-light-surface-container-low border-r-2 border-ink-border p-gutter-lg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-xl">
+      <a href="../storefront-outfit-generator/StorefrontOutfitGenerator.html" class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-full bg-light-secondary-container border-2 border-ink-border flex items-center justify-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 17C8 17 14 14 17 6C18 9 18 15 13 19C9 21 6 19 5 17Z" fill="#96230E" stroke="#1C1C18" stroke-width="1.8" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="font-headline text-headline-sm text-light-on-surface">KolarKhosha</div>
+          <div class="font-mono text-mono-sm text-light-on-surface-variant">SELLER HUB</div>
+        </div>
+      </a>
+
+      <nav aria-label="Seller Navigation" class="flex flex-col gap-gutter-xs">
+        <button type="button" onclick="switchPanel(&#39;inventory&#39;)" id="nav-inventory" class="w-full text-left px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary border-2 border-ink-border font-label text-label-md flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">inventory_2</span>
+          <span>Inventory &amp; Drops</span>
+        </button>
+        <button type="button" onclick="switchPanel(&#39;orders&#39;)" id="nav-orders" class="w-full text-left px-gutter-md py-2.5 rounded-full text-light-on-surface hover:bg-light-surface-container-highest font-label text-label-md flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">local_shipping</span>
+          <span>Order Fulfillment</span>
+        </button>
+        <button type="button" onclick="switchPanel(&#39;messages&#39;)" id="nav-messages" class="w-full text-left px-gutter-md py-2.5 rounded-full text-light-on-surface hover:bg-light-surface-container-highest font-label text-label-md flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat_bubble</span>
+          <span>Buyer Inquiries (2)</span>
+        </button>
+      </nav>
+    </div>
+
+    <a href="../storefront-outfit-generator/StorefrontOutfitGenerator.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border font-label text-label-md hover:bg-light-secondary-container transition-colors">
+      <span class="material-symbols-outlined text-body-lg" aria-hidden="true">storefront</span>
+      <span>Back to Storefront</span>
+    </a>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl max-w-[1120px]">
+    <!-- Header -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <div>
+        <h1 class="font-headline text-display-md text-light-on-surface">Seller &amp; Admin Studio</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant">Manage live inventory, dominant color hex tags, order tracking, and buyer chats.</p>
+      </div>
+      <button type="button" onclick="openAddModal()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary border-2 border-ink-border shadow-[4px_4px_0_0_#1C1C18] hover:bg-light-primary-container font-label text-label-lg">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg">Add New Drop</span>
+      </button>
+    </div>
+
+    <!-- KPI Row -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+      <div class="rounded-lg bg-light-surface-container-lowest border-2 border-ink-border shadow-[4px_4px_0_0_#1C1C18] p-gutter-lg flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant">30-DAY REVENUE</span>
+        <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">$14,820.00</span>
+        <span class="font-body text-body-sm text-success">+18.4% vs last drop</span>
+      </div>
+      <div class="rounded-lg bg-light-surface-container-lowest border-2 border-ink-border shadow-[4px_4px_0_0_#1C1C18] p-gutter-lg flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant">OUTFIT STUDIO CONVERSIONS</span>
+        <span class="font-headline text-headline-lg text-light-primary tabular-nums">41.2%</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant">3.1 items avg per fit</span>
+      </div>
+      <div class="rounded-lg bg-light-surface-container-lowest border-2 border-ink-border shadow-[4px_4px_0_0_#1C1C18] p-gutter-lg flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant">ACTIVE STOCK ALERTS</span>
+        <span class="font-headline text-headline-lg text-warning tabular-nums">1 Low</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant">Turmeric Jacket (9 left)</span>
+      </div>
+    </section>
+
+    <!-- Panel 1: Inventory Table -->
+    <section id="panel-inventory" data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="rounded-lg bg-light-surface-container-lowest border-2 border-ink-border shadow-[4px_4px_0_0_#1C1C18] overflow-hidden">
+      <div class="p-gutter-md bg-light-surface-container border-b-2 border-ink-border flex items-center justify-between">
+        <h2 class="font-headline text-headline-sm text-light-on-surface">Product Management</h2>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" id="skuCount">5 SKUs active</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-light-surface-container-low border-b-2 border-ink-border">
+            <tr>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md">Product</th>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md">Dominant Hex</th>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md">Stock</th>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md">Price</th>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryBody" class="divide-y divide-light-outline-variant"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Panel 2: Order Fulfillment -->
+    <section id="panel-orders" hidden class="rounded-lg bg-light-surface-container-lowest border-2 border-ink-border shadow-[4px_4px_0_0_#1C1C18] p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-sm text-light-on-surface">Order Fulfillment Queue</h2>
+      <div class="p-gutter-md rounded-md border-2 border-ink-border bg-light-surface-container-low flex items-center justify-between">
+        <div>
+          <div class="font-mono text-mono-md text-light-on-surface">ORD-8841 • Zara Rahman</div>
+          <div class="font-body text-body-sm text-light-on-surface-variant">Kantha Overshirt + Indigo Cargo ($122.00)</div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm">In Transit</span>
+      </div>
+    </section>
+
+    <!-- Panel 3: Buyer Messages -->
+    <section id="panel-messages" hidden class="rounded-lg bg-light-surface-container-lowest border-2 border-ink-border shadow-[4px_4px_0_0_#1C1C18] p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-sm text-light-on-surface">Buyer Inquiries</h2>
+      <div class="p-gutter-md rounded-md border-2 border-ink-border bg-light-surface-container-low flex flex-col gap-2">
+        <span class="font-label text-label-sm text-light-primary">Maya K. • Re: Turmeric Jacket</span>
+        <p class="font-body text-body-md text-light-on-surface">Does the cropped jacket pair well with Ecru Trousers in Analogous mode?</p>
+        <div class="flex gap-2 pt-2">
+          <input type="text" placeholder="Reply to Maya..." class="flex-1 px-3 py-2 rounded-full border-2 border-ink-border bg-light-surface-container-lowest font-body text-body-sm">
+          <button type="button" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary border-2 border-ink-border font-label text-label-sm">Send Reply</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add New Drop Modal -->
+  <div id="addDropModal" hidden class="fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-4">
+    <form onsubmit="addNewSku(event)" class="w-full max-w-md rounded-lg bg-light-surface border-2 border-ink-border shadow-[6px_6px_0_0_#1C1C18] p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Add New Drop</h2>
+        <button type="button" onclick="closeAddModal()" class="w-8 h-8 rounded-full border-2 border-ink-border flex items-center justify-center">✕</button>
+      </div>
+      <input id="newSkuName" required type="text" placeholder="Product Name (e.g., Nokshi Bucket Hat)" class="px-3 py-2 rounded border-2 border-ink-border bg-light-surface-container-lowest font-body text-body-md">
+      <div class="grid grid-cols-3 gap-2">
+        <input id="newSkuHex" required type="text" value="#B83B24" placeholder="#HEX" class="px-3 py-2 rounded border-2 border-ink-border bg-light-surface-container-lowest font-mono text-mono-sm">
+        <input id="newSkuStock" required type="number" value="25" placeholder="Stock" class="px-3 py-2 rounded border-2 border-ink-border bg-light-surface-container-lowest font-body text-body-md">
+        <input id="newSkuPrice" required type="number" value="42" placeholder="Price $" class="px-3 py-2 rounded border-2 border-ink-border bg-light-surface-container-lowest font-body text-body-md">
+      </div>
+      <button type="submit" class="w-full py-2.5 rounded-full bg-light-primary text-light-on-primary border-2 border-ink-border font-label text-label-lg">Publish Drop</button>
+    </form>
+  </div>
+
+  <script>
+    let skus = [
+      { name: 'Kantha Overshirt', hex: '#B83B24', stock: 18, price: 54 },
+      { name: 'Turmeric Jacket', hex: '#F59E0B', stock: 9, price: 78 },
+      { name: 'Indigo Cargo', hex: '#00547A', stock: 22, price: 68 },
+      { name: 'Peel Kicks', hex: '#FDF9F3', stock: 14, price: 54 },
+      { name: 'Nokshi Peel Tote', hex: '#F1EDE7', stock: 31, price: 34 }
+    ];
+
+    function renderSkus() {
+      document.getElementById('skuCount').textContent = `${skus.length} SKUs active`;
+      document.getElementById('inventoryBody').innerHTML = skus.map((s, idx) => `
+        <tr class="hover:bg-light-surface-container-low">
+          <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface">${s.name}</td>
+          <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-light-on-surface">${s.hex}</td>
+          <td class="px-gutter-md py-3.5 font-body text-body-md tabular-nums ${s.stock < 10 ? 'text-warning font-semibold' : 'text-success'}">${s.stock} left</td>
+          <td class="px-gutter-md py-3.5 font-body text-body-md tabular-nums">$${s.price.toFixed(2)}</td>
+          <td class="px-gutter-md py-3.5 flex items-center gap-2">
+            <button type="button" onclick="adjustStock(${idx}, 5)" class="px-2.5 py-1 rounded-full border border-ink-border font-label text-label-sm hover:bg-light-secondary-container">+5 Stock</button>
+            <button type="button" onclick="removeSku(${idx})" class="px-2.5 py-1 rounded-full border border-ink-border font-label text-label-sm text-light-error hover:bg-light-error-container">Remove</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function adjustStock(idx, delta) { skus[idx].stock += delta; renderSkus(); }
+    function removeSku(idx) { skus.splice(idx, 1); renderSkus(); }
+    function openAddModal() { document.getElementById('addDropModal').hidden = false; }
+    function closeAddModal() { document.getElementById('addDropModal').hidden = true; }
+    function addNewSku(e) {
+      e.preventDefault();
+      skus.unshift({
+        name: document.getElementById('newSkuName').value,
+        hex: document.getElementById('newSkuHex').value,
+        stock: Number(document.getElementById('newSkuStock').value),
+        price: Number(document.getElementById('newSkuPrice').value)
+      });
+      renderSkus();
+      closeAddModal();
+    }
+
+    function switchPanel(name) {
+      ['inventory', 'orders', 'messages'].forEach(p => {
+        document.getElementById('panel-' + p).hidden = p !== name;
+        document.getElementById('nav-' + p).className = p === name
+          ? 'w-full text-left px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary border-2 border-ink-border font-label text-label-md flex items-center gap-gutter-sm'
+          : 'w-full text-left px-gutter-md py-2.5 rounded-full text-light-on-surface hover:bg-light-surface-container-highest font-label text-label-md flex items-center gap-gutter-sm';
+      });
+    }
+    renderSkus();
+  </script>
+
+
+</body></html>

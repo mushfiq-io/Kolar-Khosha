@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Catalog &amp; Filters — KolarKhosha</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F59E0B',
+        'on-accent': '#1C1C18',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'ink-border': '#1C1C18',
+        'light-primary': '#96230E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B83B24',
+        'light-on-primary-container': '#FFDFD8',
+        'light-secondary': '#855300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA619',
+        'light-on-secondary-container': '#684000',
+        'light-tertiary': '#00547A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006D9D',
+        'light-on-tertiary-container': '#CFE9FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FDF9F3',
+        'light-surface-dim': '#DDDAD4',
+        'light-surface-bright': '#FDF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE7',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E6E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#FEDBD4',
+        'light-on-surface-variant': '#59413C',
+        'light-outline': '#8C716B',
+        'light-outline-variant': '#E0BFB8',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F4F0EA',
+        'light-inverse-primary': '#FFB4A5',
+        'dark-primary': '#FFB4A5',
+        'dark-on-primary': '#650B00',
+        'dark-primary-container': '#B83B24',
+        'dark-on-primary-container': '#FFDFD8',
+        'dark-secondary': '#FFB95F',
+        'dark-on-secondary': '#472A00',
+        'dark-secondary-container': '#EE9800',
+        'dark-on-secondary-container': '#5B3800',
+        'dark-tertiary': '#8ACEFF',
+        'dark-on-tertiary': '#00344E',
+        'dark-tertiary-container': '#006D9D',
+        'dark-on-tertiary-container': '#CFE9FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E6E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0F0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2B2A26',
+        'dark-surface-container-highest': '#363531',
+        'dark-on-surface': '#E6E2DC',
+        'dark-surface-variant': '#59413C',
+        'dark-on-surface-variant': '#E0BFB8',
+        'dark-outline': '#A88A84',
+        'dark-outline-variant': '#59413C',
+        'dark-inverse-surface': '#E6E2DC',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#AC331D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Unbounded"', 'sans-serif'],
+        'headline': ['"Unbounded"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Storefront Header (verbatim parity) -->
+  <header class="sticky top-0 z-40 bg-light-surface border-b-2 border-ink-border">
+    <div class="max-w-[1360px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="../storefront-outfit-generator/StorefrontOutfitGenerator.html" class="flex items-center gap-gutter-sm shrink-0">
+        <span class="w-10 h-10 rounded-full bg-light-secondary-container border-2 border-ink-border flex items-center justify-center shadow-[2px_2px_0_0_#1C1C18]">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 17C8 17 14 14 17 6C18 9 18 15 13 19C9 21 6 19 5 17Z" fill="#96230E" stroke="#1C1C18" stroke-width="1.8" stroke-linejoin="round"></path>
+            <path d="M9 15L11 13M12 12L14 10" stroke="#FDF9F3" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span class="font-headline text-headline-sm text-light-on-surface">KolarKhosha</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container border-2 border-ink-border">
+        <a href="../storefront-outfit-generator/StorefrontOutfitGenerator.html" class="px-gutter-md py-1.5 rounded-full text-light-on-surface hover:bg-light-surface-container-highest font-label text-label-md transition-colors">Storefront</a>
+        <a href="../color-harmony-studio/ColorHarmonyStudio.html" class="px-gutter-md py-1.5 rounded-full text-light-on-surface hover:bg-light-surface-container-highest font-label text-label-md transition-colors">Outfit Studio</a>
+        <a href="../product-catalog/ProductCatalog.html" aria-current="page" class="px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Catalog</a>
+        <a href="../seller-admin-dashboard/SellerAdminDashboard.html" class="px-gutter-md py-1.5 rounded-full text-light-on-surface hover:bg-light-surface-container-highest font-label text-label-md transition-colors">Seller Hub</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button type="button" onclick="openModal(&#39;ordersModal&#39;)" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border font-label text-label-md hover:bg-light-surface-container-low transition-colors">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">local_shipping</span>
+          <span>Orders</span>
+        </button>
+        <button type="button" onclick="openModal(&#39;chatDrawer&#39;)" aria-label="Open seller and support messages" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border hover:bg-light-secondary-container transition-colors">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat_bubble</span>
+          <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm flex items-center justify-center border border-ink-border">2</span>
+        </button>
+        <button type="button" onclick="openModal(&#39;accountModal&#39;)" aria-label="Account and profile" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border hover:bg-light-surface-container-low transition-colors">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">person</span>
+        </button>
+        <button type="button" onclick="openModal(&#39;cartDrawer&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container border-2 border-ink-border shadow-[3px_3px_0_0_#1C1C18] hover:bg-accent transition-colors">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Bag (<span id="cartCount">2</span>)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1360px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Search & Header -->
+    <div class="flex flex-wrap items-end justify-between gap-gutter-lg">
+      <div>
+        <h1 class="font-headline text-display-md text-light-on-surface">Shop All Drops</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant">Filter by category, price ceiling, rating, or search by garment &amp; hex code.</p>
+      </div>
+      <div class="w-full md:w-96">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="sr-only font-label text-label-md">Search drops</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+            <input id="catalogSearch" type="search" oninput="applyFilters()" placeholder="Search overshirt, cargo, #B83B24..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border font-body text-body-md focus:outline-none focus:ring-2 focus:ring-accent">
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Filter Chips & Grid Split -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <!-- Filter Sidebar (3 cols) -->
+      <aside class="lg:col-span-3 rounded-lg bg-light-surface-container-lowest border-2 border-ink-border shadow-[4px_4px_0_0_#1C1C18] p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-light-on-surface">Filters</h2>
+          <button type="button" onclick="resetFilters()" class="font-label text-label-sm text-light-primary hover:underline">Reset</button>
+        </div>
+
+        <!-- Category -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface">Category</span>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <button type="button" onclick="setCategory(&#39;all&#39;)" id="cat-all" class="px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary border-2 border-ink-border font-label text-label-sm">All</button>
+            <button type="button" onclick="setCategory(&#39;tops&#39;)" id="cat-tops" class="px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border-2 border-ink-border font-label text-label-sm">Tops</button>
+            <button type="button" onclick="setCategory(&#39;bottoms&#39;)" id="cat-bottoms" class="px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border-2 border-ink-border font-label text-label-sm">Bottoms</button>
+            <button type="button" onclick="setCategory(&#39;footwear&#39;)" id="cat-footwear" class="px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border-2 border-ink-border font-label text-label-sm">Footwear</button>
+            <button type="button" onclick="setCategory(&#39;accessories&#39;)" id="cat-accessories" class="px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border-2 border-ink-border font-label text-label-sm">Accessories</button>
+          </div>
+        </div>
+
+        <!-- Max Price -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface">Max Price</span>
+            <span id="priceReadout" class="font-mono text-mono-sm text-light-primary tabular-nums">$100</span>
+          </div>
+          <input id="priceRange" type="range" min="30" max="100" value="100" oninput="applyFilters()" class="w-full accent-light-primary">
+        </div>
+
+        <!-- Minimum Rating -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface">Minimum Rating</span>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="ratingFilter" onchange="applyFilters()" class="rounded border-2 border-ink-border text-light-primary focus:ring-accent">
+            <span class="font-body text-body-sm text-light-on-surface">4.9 ★ &amp; Up (Top Rated)</span>
+          </label>
+        </div>
+      </aside>
+
+      <!-- Product Grid (9 cols) -->
+      <div class="lg:col-span-9 flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span id="resultCount" class="font-label text-label-md text-light-on-surface-variant tabular-nums">Showing 7 items</span>
+        </div>
+        <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="bg-light-surface-container border-t-2 border-ink-border mt-auto">
+    <div class="max-w-[1360px] mx-auto px-page-margin py-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-headline text-headline-sm text-light-on-surface">KolarKhosha</span>
+        <p class="font-body text-body-sm text-light-on-surface-variant max-w-xs">Bangla Nokshi Kantha craft meets Gen-Z color-theory streetwear. Designed in Dhaka, worn everywhere.</p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface">Explore</span>
+        <a href="../color-harmony-studio/ColorHarmonyStudio.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Color-Harmony Outfit Studio</a>
+        <a href="../product-catalog/ProductCatalog.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Full Product Catalog</a>
+        <a href="../seller-admin-dashboard/SellerAdminDashboard.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Seller &amp; Admin Hub</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface">Customer Care</span>
+        <button type="button" onclick="openModal(&#39;ordersModal&#39;)" class="text-left font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Track Your Order</button>
+        <button type="button" onclick="openModal(&#39;chatDrawer&#39;)" class="text-left font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Message Support / Sellers</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal Shared Modals -->
+  <div id="cartDrawer" hidden class="fixed inset-0 z-50 bg-light-on-surface/50 flex justify-end">
+    <div class="w-full max-w-md min-h-[1024px] bg-light-surface border-l-2 border-ink-border p-gutter-lg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex items-center justify-between pb-gutter-sm border-b-2 border-ink-border"><h2 class="font-headline text-headline-md">Your Bag</h2><button type="button" onclick="closeModal(&#39;cartDrawer&#39;)" class="w-9 h-9 rounded-full border-2 border-ink-border flex items-center justify-center"><span class="material-symbols-outlined">close</span></button></div>
+      <div id="cartItemsList" class="flex-1 py-4 flex flex-col gap-2"></div>
+      <button type="button" onclick="closeModal(&#39;cartDrawer&#39;)" class="w-full py-3 rounded-full bg-light-primary text-light-on-primary border-2 border-ink-border font-label text-label-lg">Checkout</button>
+    </div>
+  </div>
+  <div id="ordersModal" hidden class="fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-4"><div class="w-full max-w-md rounded-lg bg-light-surface border-2 border-ink-border p-6"><div class="flex justify-between mb-3"><h2 class="font-headline text-headline-md">Orders</h2><button onclick="closeModal(&#39;ordersModal&#39;)">✕</button></div><p class="font-body text-body-sm">ORD-8841 • In Transit</p></div></div>
+  <div id="chatDrawer" hidden class="fixed inset-0 z-50 bg-light-on-surface/50 flex justify-end"><div class="w-full max-w-md min-h-[1024px] bg-light-surface border-l-2 border-ink-border p-6" data-stitch-vh="min-h-[1024px]===min-h-screen"><div class="flex justify-between mb-4"><h2 class="font-headline text-headline-sm">Messages</h2><button onclick="closeModal(&#39;chatDrawer&#39;)">✕</button></div><p class="font-body text-body-sm">Seller online to help with sizing.</p></div></div>
+  <div id="accountModal" hidden class="fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-4"><div class="w-full max-w-md rounded-lg bg-light-surface border-2 border-ink-border p-6"><div class="flex justify-between mb-3"><h2 class="font-headline text-headline-md">Account</h2><button onclick="closeModal(&#39;accountModal&#39;)">✕</button></div><p class="font-body text-body-sm">Zara Rahman • Customer</p></div></div>
+
+  <script data-stitch-original-script="bb9bfab3b54b3527===../../images/item_kantha_overshirt.jpg|||0807a9de7d3e1a37===../../images/item_turmeric_jacket.jpg|||3189fb0e90204627===../../images/item_emerald_hoodie.jpg|||49ed0ff84e438c88===../../images/item_marigold_tee.jpg|||1e76424d758101bd===../../images/item_saffron_vest.jpg|||824e54c288c39ae2===../../images/item_plum_crewneck.jpg|||894136cfe4282511===../../images/item_mint_camp_shirt.jpg|||d8b0262d85779c1b===../../images/item_indigo_cargo.jpg|||c25d8c100c755c00===../../images/item_ecru_trousers.jpg|||68b9e176d9dbfbb1===../../images/item_magenta_denim.jpg|||6ff228cff746cb0f===../../images/item_cobalt_track_pants.jpg|||16de6b1ba71745be===../../images/item_charcoal_parachutes.jpg|||597dcb84299385e3===../../images/item_olive_skort.jpg|||5722824e610240c1===../../images/item_terracotta_shorts.jpg|||fb574c16fd11a7e9===../../images/item_cream_sneakers.jpg|||ea327244a1751376===../../images/item_terracotta_slipons.jpg|||25b577cae6e523ed===../../images/item_indigo_boots.jpg|||1790dc9e5bb52560===../../images/item_saffron_clogs.jpg|||44aad520c6a46452===../../images/item_kantha_tote.jpg|||fd274de7e62da88e===../../images/item_kantha_bucket_hat.jpg|||72c1fc4f32a25a1a===../../images/item_vermilion_beanie.jpg|||30e66caa4ad0cd71===../../images/item_kantha_crossbody.jpg|||0639392674c7c17b===../../images/item_turmeric_socks.jpg">
+    const products = [
+      { name: 'Kantha Overshirt', cat: 'tops', price: 54, rating: 4.9, hex: '#B83B24', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCsN47-WbAR0lW0LCY3xMImYJo6_dgT0T-M7LX8MI4amjoblyObQeMOo5pwlx_pCv5O72LEEbkCGbjMAj8Rek2sWJ641QHAAje79ImBTyVHVY4rb_GR9Nlq5u5ouCczPAXrG0N-WMa0-pLLVkSjLtjhrDfHKjvkXNsAfImLqFSNYSh0AKZhA-_LqWkuBmWKFvnZpHJZT-JvF3pJcb96LNXofMpXPefYB1YWdL4M7lAD25yz5l2wadTlYe_VE0wJvA' },
+      { name: 'Turmeric Jacket', cat: 'tops', price: 78, rating: 4.8, hex: '#F59E0B', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCfSpRGpjIJUI46v3ua2CMmFzVmWojnHMUpgrTMIpzZXkZs3evgwb1k3qqaZH7dqvHOa6NZOlRTUjVF9DKT7WaZ6wXfyWUKxAesr93v-Q7hfcNETvttIGVyrsa281t_UKV9Qga4e7f6ter9asFjRzvpKwW-RgrM7G60-HkL8275R1kJ2Ug-m1KMXPLBBhc2dVr5WiiFT_jrxlSm5c0kY-42jUFYk47zttNts4_6mTwKA-GgO6orxfJCvft_YlTA' },
+      { name: 'Forest Leaf Hoodie', cat: 'tops', price: 62, rating: 4.9, hex: '#14532D', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCdcjP7PGR45EYxXozREHrmwixn6k3LQJzpnnX0YL_-YYNYlXE8lsvc7VKRl3w8d1Sdo9W8xzpHtWab4_jkrdGRDH4bdOjKxXeGj9nhEuIYVLfFp5jfjvfGboWe4EsSpQPL8W2mmfUNFLWhZUBHdZOd1DNeT3TMlN7VlhKxJnI5Kav7YD6yMuGju_e4XW_pJThwnrCCOs-xjfntscTUEnO4Mm6R54pzenlTBrOvF97hcIHfg0JyPTR9uCmFCLM' },
+      { name: 'Marigold Peel Tee', cat: 'tops', price: 38, rating: 4.9, hex: '#EA580C', img: 'https://lh3.googleusercontent.com/aida/ALJJyrB4YzkelNG835fnFtwtKtq4i5Bhl-uiY90lehECrWX8mLY2w6eodmh_YCBV2Bys0C-QXR340Ybn0XROFuPQt-UoKC5M_ODLKaNlNvXLGlaT0mYDeAjaFsV5ziKRIfDnIwdHM4hRwEbGua6kpChB_EqHXfdIdORnPWwbPJ79JSoD-P99YoSqpSr2cF0PjigbmKr0rWL7tz1vDue83w57IF9X61SefPOfvul8GZTPRTsZ7I0Qii64n1eIFcdO' },
+      { name: 'Saffron Kantha Vest', cat: 'tops', price: 72, rating: 4.9, hex: '#F59E0B', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBYX2kjTrCHrsroW8X3JgJdeCDMBaCR10L5J5wND0dIILsTp2jVa61wA-RKO_pLp4kQJ7Cz6CM9-ensSJuJpD1W_vZI0rOXK6Wg1qZEhRy6rjcoKjpgfXqOPHIyw0eGwWCWrzkDPIwl0hf2pP2aPW7_OqfSSop3un_NRYDhw4S66zP4pPQLT0ubIAgQI0Udw4fjHHO3FE6Ls4kk3HVDAQpbp5JBQxrELf0d8Bh0yZROygS4I5qIdguxY1fd' },
+      { name: 'Plum Peel Crewneck', cat: 'tops', price: 64, rating: 4.8, hex: '#581C87', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCKmCYkGwoFkk4NOHxE5OUf0SdnuMNLaEzJgoSpuJCUwsyQ6TEa60p_QK58IJ5YPEJp39MXb-1EfARMqqTIK3rgldnkyJhV_GgGGvvKjAORkgtj1lngQS6bCZRcE7_l5tOq1ykVrKPuhm0jNa3uPup43p-O2PH-8p_X-dvxIATjJUZBGw9v4ioDgVR-d210Np-hvxFMg5H-WwP9QycCEnqvagS7cxw-1apR0lD6jK8yrlAwbAEJabIh3ybAwA' },
+      { name: 'Mint Camp Shirt', cat: 'tops', price: 48, rating: 4.7, hex: '#047857', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDTFCiZZXkWiI-GgAXIs9ocuAF82flWNy5mBtcvD3L0hakWsOQrRNFgV3rjg6Jhdo_J6Nd1IkHwWm5jr6qV9x48tUJaFeXVt4Apmjb_RvHVWwggT54hogrvcV9MhAHys11KMMIO606u3p4gsAUnTiHXTP-MkDs98rNk0WcySTUI1JOn8_GTUMTmyyG0pzx1Y26kQwt14w_PyfH9RwTtg4wQBoyeTKcRhnh9M4CQvPLhs9LbvkiRCnt9bTfEheU' },
+      { name: 'Indigo Cargo', cat: 'bottoms', price: 68, rating: 4.9, hex: '#00547A', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAl6Y7HY5zaaWY7n_EXx76tzM74ybOCeGAe4OL6fUq_HLGOWdkJENJIsnHyGM5bgrQS5TyKvZt8deD25LhUXewncNkopSydFKa2NEBRg8o9XA2n2YgBy26WebJCU91gVGf4YRGCt_vqDBYO9A0sdOE5ZvCIzUHAovAAIRMBQkHy_43jpw22bWzgbBhvE-F5b9W7G6JNY28U0-O1T4z1BcGt762szkk1TuCASp_UaleaQveWYalBVCL-XGCZ' },
+      { name: 'Ecru Trousers', cat: 'bottoms', price: 64, rating: 4.7, hex: '#E6E2DC', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD7AY-djuvOItBkRv3Oh8Y8qeoCliayc9M2OmlFSv0Kr6UmhXm1ZHvhWgBcbvn73MuftNE5OpppQJzVdGPpPnhHCQyQuVbDwFVm8l9gskcwao5H2tMOQp-Z667-XHeTfK8QaL0YQmWLogZRs1xUVvj069N9tLu6NpcF2_gUmOIFC-EL6zwO9axPnLSyvm9NZKOu6Kb1HlUCr3nLarVBoL7SbRQRwmcKb7mtx-iRIWt4Fbziy3xImsmfLySKVQ' },
+      { name: 'Berry Carpenter Denim', cat: 'bottoms', price: 74, rating: 4.9, hex: '#831843', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCFbUyLUoRzRfYCdJzf8uq8t4BB2hlPkfVJm1S8r8iJvemX13ygX_VdjShqpN6ewj7rmIZ38WUF_X2vC-aA8juh_5ZLr0Vi0ZNB9q_4pwI9aKAtCNK8ox7kDAb_TXLOSwEFKZ8bWCRACNlXDZj3HdXyOOiPjCDA25PurirfhxQHpHKdUo-J8em4imcA4lFIpdlI29dAW6AUw9zZB_EuVS429Kq2_Q-Ns97LICVvn-hTv1qCXZJRLZJrKR33' },
+      { name: 'Cobalt Track Pants', cat: 'bottoms', price: 66, rating: 4.8, hex: '#1D4ED8', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBId9Dh0ccU4gveLxOEAMYvbZLgPe5hxR_pYwgmIh0D8D1Fp38i-_mJ7lQimIlpqDfVxxGrqnneptnIGtfMZ5cRv7JY9A3py13_CdN-EUmoILbEqfZpKWLAJ_zINFWgajGvA1hkMLvsHzht-X-D-6Fu14-wpHnRSkyEDS_7jUzmze7M-Ih5GVisrEH7gF8-UO2uq9IyHkJ7OhDTqF1fuJ8ktFyLfGefZTbnXSShalesAl1uL7-EcLc2xPvt4pCKxNY' },
+      { name: 'Charcoal Parachutes', cat: 'bottoms', price: 70, rating: 4.9, hex: '#31302D', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBGwI0QgLc3tKpzws_ktZIps5O1erC_oLEzTXDNmobi4HAOJyhq8FSceTbxVtuabvCrsS4SQhb4dC4ZetDCuHHQRXaJsg_EDBuL9iUEJFCRtxT7qfYh8JtXfui11p70q3wpPo8qNVFqWMdOdV4dZEH6eWFBBqkDNFSNzTcP9nrBpgRveuEWJeZat8Uu26AFF5cxq4SH3yYmHPg70bWH27u4VVrJRVQmczZe-ex_F2XEa--_v2PNVCqBc4pk5M6jsWC9' },
+      { name: 'Olive Utility Skirt', cat: 'bottoms', price: 56, rating: 4.8, hex: '#4D7C0F', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD6gtDwaHnZdB9J5J_x1DfT_iwlUPyqO7Wr7zuxcBJUGLF8AF-u_IU5Fvw1WonEpZ10MhLrCUQj4Zg3SZ2cUxs7CyjJJ_YAt_vrjeVtYrc0OQ3iLadGcAP2f6SEvqI0fVSaxyrHmh8CV3ooug0a7sjILdhwf_wC4AUMqcQROUHl8YvUJNwgXu_uuGMpLrUBESYJe_Yy8UgMtdedfRsNjKHJWALND8EG4p5aO3CLBTOX_FQDqae6TvESOs8' },
+      { name: 'Terracotta Shorts', cat: 'bottoms', price: 44, rating: 4.7, hex: '#B83B24', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCfETEd-DjPb48DD766T56vFW9MfQXI4Xo_3W-P7TykTV5HXU_kJZNf2HkaIEyJsw_0VeCTVhYXRjcCxnarFChpdHh2eBP8IRtMEpIlx-urcSt5Eor7469MWYjWPEmcaEUnNCKAssKO-CfI7GlK3lfOjmU2o9dqC6okaEr6VveI60V38JxBlRCyL7G0QFDuBUxm7SaYFPTAVHPF0GJ7yBcPR-aj79564AB5RQ_OEVJyflffQ1q_D551x6zwFLOzwGs' },
+      { name: 'Peel Kicks', cat: 'footwear', price: 54, rating: 4.8, hex: '#FDF9F3', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAfTi7J6rwonEzZRXQYkC68VY6YTic0VRCgLiUkmcdlcNmv0DiQP4lkWM6l6QsmPdJN-tqHDQA_QPq6BSwejP0GSZd4AOwrzuWQE3PYQy2TeOZQVASYpQC78n5T6KNTBNhwpplE6U3bh-BW8d-W39NaTKYloaLHZXF-Hg4-B8PeXLkMhj5sM8qEznzthRp8_enbv7xOV0IJLa1N7jQ1pfm5JQhJmyg7Ra_e51UYNGdXdgLGJgKFIPBOY_i2n1U' },
+      { name: 'Terracotta Slip-Ons', cat: 'footwear', price: 58, rating: 4.9, hex: '#B83B24', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCuLhOMngoTTJAN-h82s66rxarFzKDfOyPeZZYlA0orJBC_EPV_Uqsdc7b5Qyu3WXL8jAtzae-CAo00GU_TSIGj_YJRdrzzEj1IrIVHC7GQsTbnGSJU4LvklO7CDvcSOJ6YZRRQ5xEo2Dft620anB_dgPympfuBPL0NqmHVX1R3Co0Q7KuNnSMIqkPt-XRjTXgnhHD5Csfg6YujsvVD-9jWAdEA86yaTFvLFxXgy7Ak7Zy6odVglze2R3XhFDVKWhRa' },
+      { name: 'Indigo High Boots', cat: 'footwear', price: 86, rating: 4.9, hex: '#00547A', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCEcKiVuAgy_sTMvDVkrkBNga3Un0l2_BqDOG8CXgGfar_NRoQ9wH0uYETKH9TXsn_O5hubzLodZ1iqOXZvPIvniHd3Ca-CNu8ATQPq52QAcZSHpKpUsepW20_pXD_EARats1udAC6p1ng10vOfcS3RUQ8fSyAYISAmeACK2uvNrLxaTKfFpeYrWgExqJ0Cl39-460Ad4RWFPhg0fv6GULNCV_OMqOQmj13FFHH9Vd0TRuoPb7pN0Kz9YbR' },
+      { name: 'Saffron Street Clogs', cat: 'footwear', price: 46, rating: 4.8, hex: '#F59E0B', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDs2lRnfgtziPzDrcyYrsqHJUQFfPlpn_H7anreK94LE3NhBvxGarplizBENsDlpqUhK47NiFB2kFQuw0oL4Yv2WkjaF75fp9NPVfQlwNsYE2bVz_zArWKavpHANyZNfmedJAemnFS4ES3kCVrlO_v5HFrpUJjW5VLwFtMW1IlbOTVfv8Zqi8du0m6xun-Sf28Pa49mVnCmUz2LC9-hSo9cyGi15Ocxl30XdXtMc8qaAh-syNQoG7N1E27ndA' },
+      { name: 'Nokshi Peel Tote', cat: 'accessories', price: 34, rating: 5.0, hex: '#F1EDE7', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDQlYAK8yVyWIrGfsU9Cx5wNOtaGk6ZfTwkeNinOg1TbOmzVu0nxPW6EHNN-yuKuckWCE1jSWZow7bH0umZ4HC8PDhWSFBc71WzL9SKUH0OUdEvrHRHVROA9sGuJ-2X2y1ZAj7KedUE8b1coK7h_K83Y_ZkLXzm4dQoqZq9J3ZM1fZ3MXlHSpEweAxDu2ePKh3f4toRsYxQikJw9gGHfKSApQc8LXZMFGCUy61HBsPXRaMlHJNa5LuHqkI' },
+      { name: 'Kantha Bucket Hat', cat: 'accessories', price: 32, rating: 4.9, hex: '#F59E0B', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDHRWrTLk2AV3hRZQDTMMY9rQSdghHoBMsy8hxcsZOUmAIVQghRk4ITfy2sek3AOHBYvIv7HSPD1jZUEi0BNl4BbUOPXdbpVmWNgsZ9R0ivAQWkizy03k7ixbk9jBu0qBOKiglQWr5TsnYRGk3GWinR47TULXxvpc2G_7JXhK9gczHcAHxZt9cbZ1eC_GDXDQG_I6P9WRo8jg5gwToSGzCChIaPmEnVOitkERD6PUHQ-gC-UkowkthrG41kmK8pHSg' },
+      { name: 'Vermilion Beanie', cat: 'accessories', price: 28, rating: 4.8, hex: '#96230E', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDZxs6_Wc8eyAZ_Ip-qAjcGTVdJ-2lWJb-n8w9W-SalzExlPwhCU4qZ8E9Fgxpl63Z-QHyoPKMznBOQC907B02CHut1dqDbSxvl1VQ_L6ASYkn2Hp9iKVbJQCyzVx4-9veXFrUBxcX_o4EHGtMpswyIgBFmfUOvZR0PIQPqxQvzHLCJ354JSHMTOXId2glhsrXQgISfw9TCJ24gcCyL5J61ewfqlztMfYugGSK0EwbIXeqVdkQatMbtypHtlXeW7Q' },
+      { name: 'Kantha Crossbody', cat: 'accessories', price: 42, rating: 4.9, hex: '#96230E', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDliAZEl9_9Xx9AhjyRbVE9ikTSJVm2u4wpZv8NIHYZoXRs8jDCZpj7G7vWSDVyVRMLySsOF6NWFr91TZSwVwmoPmKjaKiZGOq7rhBpJTa_gJ2pi8-VzsJNK_pxaaFTEO2AHyyF9yBtgi3dRehBky77kYxUSjXe0GgSCA2S2kvMJYr1QersJSklJkgq8PEP_ktcg_5E6YtodtDi277o6UZ2iZnzRdI-eN6tnyJfWmkXRzievk98-IVHJ4fCcIp1' },
+      { name: 'Turmeric Crew Socks', cat: 'accessories', price: 18, rating: 4.9, hex: '#FEA619', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCrAKywDb410w9v6Tg9A-62rIg4Bt4Wi82KLsNp_2juHBIux42LZ3qA5bLAfZV-AXxwDPjNaHdo4uisQievShlhnD90CJAAYeaLL9ZUrVwKUJ04Aspt8jxkOOYuZSsoIjAAqdKikmwKMfklknoNRVt-Kg1hG-6ioPveTfHOtUxYgBqZTzxoTI1EMHVqV3QfFUuqN5Zl3DsF7Lzhi8kQ-pHK2YZbmyUQLEBwfoGjDqQzE3Zm61_dRhcd58MpvDg' }
+    ];
+    let activeCat = 'all';
+    let cart = [{ name: 'Kantha Overshirt', price: 54, qty: 1 }, { name: 'Indigo Cargo', price: 68, qty: 1 }];
+
+    function setCategory(cat) {
+      activeCat = cat;
+      ['all', 'tops', 'bottoms', 'footwear', 'accessories'].forEach(c => {
+        document.getElementById('cat-' + c).className = c === cat
+          ? 'px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary border-2 border-ink-border font-label text-label-sm'
+          : 'px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border-2 border-ink-border font-label text-label-sm';
+      });
+      applyFilters();
+    }
+
+    function resetFilters() {
+      document.getElementById('catalogSearch').value = '';
+      document.getElementById('priceRange').value = 100;
+      document.getElementById('ratingFilter').checked = false;
+      setCategory('all');
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('catalogSearch').value.toLowerCase();
+      const maxP = Number(document.getElementById('priceRange').value);
+      const topOnly = document.getElementById('ratingFilter').checked;
+      document.getElementById('priceReadout').textContent = '$' + maxP;
+      const filtered = products.filter(p =>
+        (activeCat === 'all' || p.cat === activeCat) &&
+        p.price <= maxP &&
+        (!topOnly || p.rating >= 4.9) &&
+        (p.name.toLowerCase().includes(q) || p.hex.toLowerCase().includes(q))
+      );
+      document.getElementById('resultCount').textContent = `Showing ${filtered.length} items`;
+      document.getElementById('catalogGrid').innerHTML = filtered.map(p => `
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border-2 border-ink-border shadow-[4px_4px_0_0_#1C1C18] overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 border-b-2 border-ink-border bg-light-surface-container-low">
+              <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-ink-border font-mono text-mono-sm text-light-on-surface">${p.hex}</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-headline text-headline-sm text-light-on-surface">${p.name}</h3>
+                <span class="font-label text-label-lg text-light-on-surface tabular-nums">$${p.price.toFixed(2)}</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">${p.rating.toFixed(1)} ★</p>
+            </div>
+          </div>
+          <footer class="p-gutter-md pt-0 flex items-center gap-gutter-sm">
+            <button type="button" onclick="addToCart('${p.name}', ${p.price})" class="flex-1 py-2 px-3 rounded-full bg-light-primary text-light-on-primary border-2 border-ink-border font-label text-label-md hover:bg-light-primary-container">Add to Bag</button>
+            <a href="../color-harmony-studio/ColorHarmonyStudio.html" class="py-2 px-3 rounded-full bg-light-surface-container-low text-light-on-surface border-2 border-ink-border font-label text-label-md hover:bg-light-secondary-container">Match</a>
+          </footer>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(name, price) {
+      cart.push({ name, price, qty: 1 });
+      document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartItemsList').innerHTML = cart.map(i => `<div class="p-3 rounded border-2 border-ink-border flex justify-between"><span>${i.name}</span><span>$${i.price}</span></div>`).join('');
+      openModal('cartDrawer');
+    }
+    function openModal(id) { document.getElementById(id).hidden = false; }
+    function closeModal(id) { document.getElementById(id).hidden = true; }
+    applyFilters();
+  </script>
+
+
+</body></html>

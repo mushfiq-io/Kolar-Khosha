@@ -1,0 +1,337 @@
+KolarKhosha — BUILD HANDOFF CONTEXT
+===================================
+Created for the next OpenCode session to catch up on full project status.
+Project root: G:\KolarKhosha
+Source brief: MainPrompt.txt
+Phase 1-3 summary: Context.txt
+Setup / commands / API overview: README.md
+Credentials & URLs: Credentials.txt
+
+-----------------------------------------------------------------------
+1. PROJECT STATUS (as of this handoff)
+-----------------------------------------------------------------------
+- Phases 1, 2, 3, 4 (launch/handover), and 5 (three-dashboard role separation) are COMPLETE.
+- Dev servers are currently RUNNING in background shell sh_2c1fdade9001iuI29qLoSs02IO (PID 5428 via concurrently):
+    Web (Vite):            http://localhost:5173
+    API + Socket.io:       http://localhost:4000
+  If they are not running in a later session, restart with `npm run dev` in G:\KolarKhosha.
+- Verification passed (final):
+    npm run build      -> 0 errors (74 modules, dist/client generated)
+    npm run test:smoke -> 80/80 checks passed on isolated server/data/smoke-test.db (deleted after run)
+    npm audit          -> 0 vulnerabilities
+    Live HTTP checks   -> :5173 200, /api/health 200 on :5173 (proxy) and :4000,
+                          36 products (all images HTTP 200), live role-boundary matrix verified on :4000
+- No known console/build errors. No pending tasks from the approved checklist.
+
+-----------------------------------------------------------------------
+2. APPROVED DECISIONS (Phase 1 + 2, from user feedback)
+-----------------------------------------------------------------------
+- Stack: React 18 + Vite 6 + Tailwind CSS 3 (client/) + Node 26 Express 4 + Socket.io + built-in node:sqlite (server/).
+- Design system: exact References/kolarkhosha_design_system.md tokens, LIGHT DEFAULT ONLY (dark tokens defined but unused in UI).
+  Colors: #FDF9F3 surface, #1C1C18 ink/border, #96230E primary (#B83B24 container, #FEDBD4 tint),
+  #F59E0B/#FEA619 turmeric accent, #00547A indigo tertiary, #15803D/#B45309/#BA1A1A status.
+  Typography: Unbounded 600/700 display, Inter 400/600 body/labels, IBM Plex Mono 500 hex/order IDs/stock (tabular-nums).
+  Tactile 2px #1C1C18 borders, 4px 4px 0 0 #1C1C18 hard shadows, 16px cards, 9999px pills, no blur.
+  1360px max shell, 12-column grid, 24px gutters, 32px margins, 4px spacing unit.
+- Currency: BDT ৳ (user overrode the design system's $), converted at ৳120/USD rounded. Slider range ৳3,000–৳12,000.
+- Imagery: copied local PNGs from References/*/images/ (offline-safe; remote Googleusercontent URLs intentionally NOT used).
+- FitBuilder: client-side HTML5 Canvas k-means dominant hex extraction; real HSL Complementary / Analogous / Monochrome matching.
+- Uploads: StorageService provider interface (put/getUrl/delete) with local disk server/uploads/ fallback + .env cloud-stub placeholders.
+- Payments: simulated sandbox card gateway (no live API keys); success/failure states, receipts, stock decrement.
+- Chat: Socket.io WebSockets with JWT cookie handshake + persisted SQLite message history.
+- Auth: bcryptjs + signed JWT in httpOnly SameSite=Lax cookie, Zod validation, 3 DISTINCT ROLES: customer, seller, admin.
+- Database: SQLite via Node 26 built-in `node:sqlite` (DatabaseSync); verified working, no native compilation; Python is NOT on PATH on this machine.
+- Seed (final): 7 core + 13 KolarKhosha drops + 16 MoreApparels garments = 36 products; 9 users
+  (3 primaries + 5 customers + 1 extra seller); 38 orders (ORD-8841, ORD-8712 + 36 deterministic
+  orders across 30 days); 2 buyer chat threads. Shared store inventory (no seller_id).
+
+-----------------------------------------------------------------------
+3. FILE TREE & WHAT EACH FILE DOES
+-----------------------------------------------------------------------
+G:\KolarKhosha\
+  package.json                Root scripts: dev, dev:server, dev:client, build, start, seed, backup, test:smoke, gen:assets
+  vite.config.js              root=client, proxy /api, /socket.io (ws), /uploads -> :4000, build -> dist/client
+  tailwind.config.js          Verbatim reference tokens + kk layout tokens
+  postcss.config.js           Tailwind + autoprefixer
+  .env.example / .env         PORT=4000, CLIENT_ORIGIN=:5173, JWT_SECRET (randomly generated in .env), DB_PATH, STORAGE_PROVIDER=local, UPLOAD_DIR, MAX_UPLOAD_MB=5, CLOUD_STORAGE_* placeholders
+  .gitignore                  node_modules, dist, .env, *.db, backups, uploads/*
+  README.md                   Setup, routes, credentials, commands
+  Context.txt                 Phase 1-3 approved plan summary (updated with Phase 3 completion)
+  Credentials.txt             Live URLs + seeded accounts
+  Build.txt                   This file
+
+  shared/
+    colorTheory.js            SINGLE SOURCE OF TRUTH for hex validation, hex<->RGB<->HSL, hueDistance,
+                              hueFamily, targetHue, scoreCandidate(baseHex, candidateHex, mode, slot),
+                              recommendOutfit(baseHex, products, mode, excludeId).
+                              Real HSL theory: Complementary (~180°), Analogous (~±30°), Monochrome (same hue + value contrast);
+                              neutral garments handled gracefully; returns score 70-99% + plain-English reason.
+    format.js                 formatBDT(amount) -> "৳6,500"; ORDER_STATUSES; CATEGORIES.
+
+  client/
+    index.html                Google Fonts (Unbounded, Inter, IBM Plex Mono, Material Symbols Outlined)
+    public/images/            hero.png + 5 core product PNGs, 13 extracted MoreApparels garment PNGs,
+                              18 generated SVG flat-lays
+                              (product color = dominant hex, category silhouette, Kantha dashed-stitch motif)
+    src/index.css             Tailwind layers + .kk-card / .kk-card-hover / .kk-btn-primary / .kk-btn-pill / .kk-input / .kk-hex
+    src/main.jsx              React root
+    src/App.jsx               Hash routing (#/storefront, #/studio, #/catalog, #/customer, #/seller,
+                              #/admin, #/orders, #/checkout) + booting state
+    src/lib/api.js            fetch wrapper with credentials:'include', JSON/FormData, ApiClientError
+    src/lib/Charts.jsx        Custom tactile SVG charts: RevenueTrend, CategoryDonut, TopProducts, StatusBars
+    src/lib/colorEngine.js    Client-side Canvas k-means extractDominantHex(fileOrUrl) (48x48 downsample,
+                              drop transparent/near-white noise, k=5 deterministic centroids, 10 iterations,
+                              returns { hex, palette }); re-exports shared/colorTheory.js
+    src/context/AppContext.jsx Global state: role-guarded page/route (allowedPages/homeFor), user, products,
+                              customer-only cart, drawer, toasts, studioBase, canPurchase/canShop/canSell/isAdmin,
+                              Socket.io connection (io({withCredentials:true})), threads/unreadTotal,
+                              chatMessages, activePartner, typingPartner, login/register/logout/profile,
+                              addToCart/setQty/removeFromCart, openThread/sendMessage/notifyTyping;
+                              login lands on role dashboard
+    src/components/Shell.jsx  Role-specific pill nav (Customer: Storefront/Studio/Catalog/My Bag; Seller/Admin:
+                              Dashboard + Preview pages), role badge, Bag only for customer/guest, Orders only
+                              for customer, mobile nav, role-aware footer, CartDrawer/ChatDrawer/AuthModal/ToastStack
+    src/components/DashboardWidgets.jsx  Shared KpiCard, ProductModal, InventoryTable, OrderQueue, ChatPanel
+    src/components/ProductCard.jsx  Image, uppercase mono hex tag, stock badge ("N left"), BDT price, rating,
+                                    Add to Bag, Match (sets studioBase and navigates to #/studio)
+    src/pages/Storefront.jsx  Hero + Live Fit Matcher (4 base tops, live Complementary recommendation,
+                              Add Full Fit for customers / Read-Only Preview badge for seller+admin),
+                              hero.png editorial card, role-aware craft/dashboard callout (no seller promo
+                              shown to customers), "Fresh off the Loom" grid
+    src/pages/OutfitStudio.jsx Step 1 Base Piece (catalog top buttons + "Upload From Your Closet" file input with
+                              Canvas k-means hex readout & 5-swatch palette + best-effort POST /api/uploads),
+                              Step 2 color-theory tabs + Recommended Complete Fit (bottom/shoes/accessory cards with
+                              match %, reason, Add, Swap using alternatives), Add Full Fit
+    src/pages/Catalog.jsx     Sidebar: category chips, BDT max-price slider, 4.9★ checkbox, Reset;
+                              search by name/description/hex; result count; responsive product grid
+    src/pages/CustomerDashboard.jsx  #/customer: bag items with qty controls, BDT subtotal/shipping/total,
+                              checkout CTA, recent orders, 4 KPI cards, FitBuilder shortcuts (customer-only)
+    src/pages/SellerHub.jsx   #/seller (seller/admin): Overview & Charts / Current Stock / Orders /
+                              Buyer Messages tabs; 4 KPIs + RevenueTrend/CategoryDonut/TopProducts/StatusBars,
+                              Products Sold & Current Stock table, inventory CRUD via /api/seller/*
+    src/pages/AdminDashboard.jsx     #/admin: Global Overview / All Products / All Orders / Users & Roles /
+                              All Conversations; global KPIs/charts, role dropdown with last-admin guard
+    src/pages/Orders.jsx      Order history + Placed -> Packed -> Shipped -> Delivered stepper;
+                              seller/admin "View All Store Orders" toggle
+    src/pages/Checkout.jsx    Shipping form pre-filled from profile + sandbox card form (default 4242 4242 4242 4242,
+                              12/29, 123) + "Simulate declined payment" checkbox + order summary
+
+  server/
+    index.js                  dotenv, seedDatabase(db) on boot, helmet (CSP disabled for dev fonts/HMR),
+                              CORS scoped to CLIENT_ORIGIN with credentials, cookieParser, express.json,
+                              rate limit /api/auth (60/15min), /uploads static, mount routes, /api/health,
+                              production static dist/client SPA fallback, global errorHandler,
+                              http.createServer -> attachRealtime -> listen PORT 4000
+    db.js                     node:sqlite DatabaseSync at DB_PATH (WAL, foreign_keys ON, busy_timeout 5000);
+                              tables: users, products, carts, cart_items, orders, order_items, messages, uploads
+                              + indexes on messages(thread_key,id), orders(user_id,id DESC), products(category,active),
+                               idx_orders_created, idx_order_items_product
+    seed.js                   SEED_PASSWORD='Kantha2026!', CORE_PRODUCTS (7 exact reference SKUs + hex + BDT),
+                              EXTRA_PRODUCTS (13), SEED_USERS (9), seedDatabase(db,{force}) idempotent;
+                              seeds 38 orders across 30 days and 2 chat threads
+    storage.js                StorageService class: put(buffer, name, mime) validates MIME (png/jpeg/webp/gif) and
+                              size, writes to server/uploads/, returns {key,url,provider:'local-fallback'};
+                              getUrl(key), delete(key); cloud provider branch warns and falls back locally if unconfigured
+    realtime.js               Socket.io auth via verifyToken(tokenFromSocket(socket)) reading httpOnly cookie;
+                              joins user:<id> room; handles message:send (persists + emits message:new to both users)
+                              and typing events
+    middleware/auth.js        parseCookies, tokenFromSocket, verifyToken, setAuthCookie, clearAuthCookie,
+                              authenticate, requireAuth, requireRole(...roles), requireCustomer
+    lib/analytics.js          buildAnalytics(db, {days=30}): stats, 30-day revenueTrend, categorySplit,
+                              topProducts, productsSold (units sold + live stock), statusBreakdown
+    lib/inventory.js          registerInventoryRoutes(router): shared product CRUD + order fulfillment
+                              mounted on both /api/seller and /api/admin
+    lib/http.js               ApiError, asyncHandler, errorHandler (ZodError -> 400, LIMIT_FILE_SIZE -> 413)
+    routes/auth.js            POST register (always customer role), login, logout; GET me; PATCH profile
+    routes/products.js        GET / (q/category/maxPrice/minRating), POST /fit/match (mode + baseHex + excludeId),
+                              GET /:id
+    routes/cart.js            router.use(requireCustomer); ensure-cart helper + exported readCart(userId);
+                              GET /, POST /, PATCH /:productId, DELETE /:productId, DELETE /
+    routes/orders.js          requireAuth; GET / (?all=1 for seller/admin), GET /:code, POST / checkout
+                              (requireCustomer -> 403 for seller/admin)
+                              (Zod shipping + card, expiry check, 402 decline on simulateFailure or card ending 0000,
+                              BEGIN IMMEDIATE transaction: stock decrement, order + items insert, clear cart,
+                              unique ORD-#### code, SBX-XXXXXXXX payment ref)
+    routes/seller.js          requireRole('seller','admin'); GET /stats, GET /charts, plus shared inventory routes
+    routes/admin.js           requireRole('admin') only; GET /stats, GET /analytics, GET /users,
+                              PATCH /users/:id/role (last-admin guard), plus shared inventory routes
+    routes/messages.js        requireAuth; threadKey(a,b) sorted "<role>:<id>|<role>:<id>"; GET threads (with unread),
+                              GET history?with=id, POST (emits via req.app.get('io')), PATCH read?with=id
+    routes/uploads.js         requireAuth; multer memoryStorage, StorageService.put, inserts uploads row
+    scripts/
+      seed.js                 npm run seed [-- --force]
+      backup.js               VACUUM INTO server/backups/kolarkhosha-<timestamp>.db
+      generate-assets.js      Copies 6 PNGs from References and writes 15 category-tinted SVG flat-lays
+      smoke.js                Spawns isolated server on :4177 with server/data/smoke-test.db, runs 80 assertions
+                              across role isolation, 30-day charts, admin role guards, and every key journey
+
+  server/data/kolarkhosha.db  Live seeded SQLite DB (WAL mode)
+  server/uploads/             Uploaded closet photos from StorageService
+  server/backups/             Backup destination
+
+-----------------------------------------------------------------------
+4. SEEDED CATALOG (7 core, exact hex from References)
+-----------------------------------------------------------------------
+Kantha Overshirt      #B83B24  ৳6,500  tops        18 left
+Turmeric Jacket       #F59E0B  ৳9,400  tops         9 left
+Forest Leaf Hoodie    #14532D  ৳7,400  tops        21 left
+Indigo Cargo          #00547A  ৳8,200  bottoms     22 left
+Ecru Trousers         #E6E2DC  ৳7,700  bottoms     26 left
+Peel Kicks            #FDF9F3  ৳6,500  footwear    14 left
+Nokshi Peel Tote      #F1EDE7  ৳4,100  accessories 31 left
++ 13 extra SKUs spanning all 4 categories with varied hex (#006D9D, #15803D, #FEA619, #855300, #96230E, #F7F3ED, #E6E2DC, #F59E0B, #00547A).
+38 total orders: named ORD-8841 (Shipped), ORD-8712 (Delivered) + 36 deterministic
+ORD-5000..ORD-5035 over 30 days (৳749,060 30-day revenue, 105 units sold, 27/30 active days, 4 low-stock SKUs).
+
+-----------------------------------------------------------------------
+5. IMPORTANT GOTCHAS / NOTES FOR THE NEXT SESSION
+-----------------------------------------------------------------------
+- No React Router in dependencies; navigation is hash-based via location.hash and AppContext.navigate().
+- shared/colorTheory.js is imported by BOTH server and client (Vite resolves parent ../shared imports).
+  Changing the algorithm there updates both instant client recommendations and /api/products/fit/match.
+- Zod 4.6.7 and multer 2.x are installed (upgraded from 3.x / 1.x to reach 0 npm audit vulnerabilities).
+- Auth cookie is httpOnly; Socket.io authenticates by parsing handshake cookie (not an auth token in localStorage).
+- Three dashboards are strictly role-gated in both UI (AppContext.allowedPages + per-page guards)
+  and API (requireRole / requireCustomer): customers cannot reach Seller/Admin dashboards or APIs;
+  sellers/admins cannot access the bag or checkout; sellers cannot reach Admin user/role management.
+- Registration always creates a customer account (no role field accepted from client, preventing privilege escalation).
+- Product deletion is a soft deactivate (active=0) so historical order_items snapshots stay intact.
+- 18 of the 36 SKUs use locally generated KolarKhosha SVG flat-lays; 18 use real product
+  photographs (5 high-res core PNGs + 13 garment photos cropped from MoreApparels/screen.png).
+- .env contains a generated JWT_SECRET; .env.example is the safe template.
+- No Stripe/Cloud credentials are configured; checkout is sandbox-only and StorageService falls back to local disk.
+
+-----------------------------------------------------------------------
+6. QUICK COMMANDS (run from G:\KolarKhosha)
+-----------------------------------------------------------------------
+npm run dev                # API :4000 + Web :5173 (uses concurrently)
+npm run build              # production Vite build -> dist/client
+npm start                  # Express serves built client on :4000 (NODE_ENV=production)
+npm run seed               # idempotent seed if users table empty
+npm run seed -- --force    # wipe & re-seed demo data
+npm run backup             # SQLite backup
+npm run gen:assets         # re-copy Reference PNGs + regenerate SVG flat-lays
+npm run test:smoke         # 80-check end-to-end verification (isolated DB)
+
+-----------------------------------------------------------------------
+7. WHAT WOULD BE NEXT (optional future work, NOT requested)
+-----------------------------------------------------------------------
+- Implement a real cloud adapter inside server/storage.js behind STORAGE_PROVIDER=cloud.
+- Swap simulated sandbox payment for Stripe test mode if keys are provided.
+- Add client ErrorBoundary and automated browser/visual regression checks for the reference screens.
+
+=======================================================================
+PHASE 5: COMPLETED — THREE-DASHBOARD ROLE SEPARATION
+=======================================================================
+User-approved direction (shared store inventory, no seller_id):
+  - Customer: full shopping (Storefront, FitBuilder, Catalog, Bag/Checkout, Orders, Chat)
+    + dedicated bag-centric #/customer dashboard. No Seller/Admin nav or routes.
+  - Seller: #/seller dashboard (sales KPIs, products sold, charts, current stock/inventory
+    CRUD, fulfillment, buyer chat) + read-only Storefront/Catalog/FitBuilder preview.
+    Cannot buy (no bag / add-to-bag / checkout).
+  - Admin: separate #/admin dashboard (global analytics/charts, all products/orders/chats,
+    user & role management with last-admin guard). No shopping bag.
+  - Custom SVG charts in KolarKhosha style; ~30 days of deterministic seeded order history.
+
+BACKEND CHANGES COMPLETED:
+  - server/db.js: added indexes idx_orders_created, idx_order_items_product.
+  - server/middleware/auth.js: added `requireCustomer = requireRole('customer')`.
+  - server/routes/cart.js: router.use(requireCustomer) -> 403 for seller/admin.
+  - server/routes/orders.js: POST / (checkout) guarded by requireCustomer -> 403 for seller/admin;
+    GET / and GET /:code still allow seller/admin oversight.
+  - server/lib/analytics.js (NEW): buildAnalytics(db, {days=30}) computes stats
+    (revenue30Days, orderCount, avgOrderValue, unitsSold, studioConversion, avgItemsPerFit,
+    activeSkus, stockUnits, lowStock), 30-day revenueTrend, categorySplit, topProducts,
+    productsSold (per-SKU units sold + live stock), statusBreakdown.
+  - server/lib/inventory.js (NEW): registerInventoryRoutes(router) shares product CRUD
+    (GET/POST/PATCH/DELETE soft-deactivate) and order fulfillment (GET orders,
+    PATCH /orders/:code/status) across seller and admin routers.
+  - server/routes/seller.js (NEW): requireRole('seller','admin'); GET /stats, GET /charts,
+    plus shared inventory routes.
+  - server/routes/admin.js (REWRITTEN): requireRole('admin') only; GET /stats, GET /analytics,
+    GET /users (with per-user order counts/spend), PATCH /users/:id/role (last-admin guard),
+    plus shared inventory routes.
+  - server/index.js: mounted /api/seller.
+  - server/seed.js: expanded to 9 users (3 primaries + 5 extra customers + 1 extra seller),
+    38 total orders (2 named ORD-8841/ORD-8712 + 36 deterministic orders over 30 days with
+    varied statuses/items/customers), and a second buyer chat thread. Live DB re-seeded with
+    `npm run seed -- --force`. Verified analytics: ৳749,060 30-day revenue, 38 orders,
+    105 units sold, 27/30 non-zero revenue days, 4 low-stock SKUs.
+
+FRONTEND CHANGES COMPLETED:
+  - client/src/context/AppContext.jsx: added PAGES customer/seller/admin, allowedPages(user)
+    and homeFor(user) hash-route guards; exposes canPurchase (guest+customer), canShop,
+    canSell, isAdmin; refreshCart only for customers; login lands on role dashboard
+    (customer -> #/customer, seller -> #/seller, admin -> #/admin); addToCart rejects
+    seller/admin; unauthorized # hashes auto-redirect to role home.
+  - client/src/components/Shell.jsx: role-specific pill nav (Customer: Storefront/Outfit
+    Studio/Catalog/My Bag; Seller: Seller Dashboard + Preview pages; Admin: Admin Dashboard
+    + Preview pages), role workspace badge, Bag button only for customer/guest, footer role-aware.
+    Removed customer "Seller Hub quick-fill" prompt.
+  - client/src/components/ProductCard.jsx, pages/Storefront.jsx, pages/OutfitStudio.jsx:
+    Add to Bag / Add / Add Full Fit hidden for seller/admin -> "Preview Only" read-only state;
+    closet photo POST /api/uploads only for customers.
+  - client/src/App.jsx: registered #/customer, #/seller, #/admin routes.
+  - client/src/lib/Charts.jsx (NEW): custom tactile SVG RevenueTrend (30-day bar chart),
+    CategoryDonut, TopProducts bars, StatusBars — 2px ink borders, vermilion/turmeric/
+    indigo/green palette, zero chart dependencies.
+  - client/src/components/DashboardWidgets.jsx (NEW): shared KpiCard, ProductModal,
+    InventoryTable, OrderQueue, ChatPanel used by SellerHub & AdminDashboard.
+  - client/src/pages/CustomerDashboard.jsx (NEW, #/customer): bag items with qty controls,
+    BDT totals, checkout CTA, recent orders, KPI strip, FitBuilder shortcuts.
+  - client/src/pages/SellerHub.jsx (REWORKED, #/seller): Overview & Charts, Current Stock,
+    Orders, Buyer Messages tabs; 4 KPIs, RevenueTrend, CategoryDonut, TopProducts,
+    StatusBars, Products Sold & Current Stock table, inventory CRUD via /api/seller/*.
+  - client/src/pages/AdminDashboard.jsx (NEW, #/admin): Global Overview, All Products,
+    All Orders, Users & Roles, All Conversations; global KPIs/charts and role dropdown
+    calling PATCH /api/admin/users/:id/role.
+  - client/src/pages/Checkout.jsx: explicit customer-only guard.
+
+DOCS REFRESHED:
+  - README.md: three-dashboard architecture, role matrix, updated routes/API/seed/verification counts.
+  - Credentials.txt: dashboard URLs, 9 seeded accounts, forbidden routes per role.
+  - Context.txt: Phase 5 completion appended.
+  - Build.txt: sections 1-6 + Phase 5 updated to final state.
+
+FINAL VERIFICATION (all passed):
+  - npm run build      -> 0 errors (74 modules, dist/client).
+  - npm run test:smoke -> 80/80 checks passed (strict role isolation, 30-day chart data,
+    admin role change + last-admin guard, full checkout/chat/upload journeys).
+  - npm audit          -> 0 vulnerabilities.
+  - Live HTTP checks   -> :5173 200; /api/health 200 on :5173 and :4000; 36 products;
+    live role matrix verified: customer 403 on /api/seller/charts & /api/admin/analytics,
+    seller 200 charts / 403 admin & cart, admin 200 charts & analytics / 403 cart.
+  - Dev servers still running (background shell sh_2c1fdade9001iuI29qLoSs02IO).
+
+======================================================================
+PHASE 6: COMPLETED — MOREAPPARELS CATALOG EXPANSION (36 SKUs)
+======================================================================
+User added References/MoreApparels/ (code.html with 23 garments + screen.png)
+and requested adding the new clothes and filling the blank placeholder slates.
+
+  - server/scripts/extract-more-apparels.js (NEW): zero-dependency pure-Node PNG
+    decoder/cropper; decodes the 1280x3620 reference screenshot, crops the 13
+    photographic new garment tiles (307/308/281 x 220), interpolates away the
+    screenshot's top-left hex badge overlays, and writes client/public/images/<slug>.png.
+    Tile for vermilion-beanie was blank in the reference screen and is skipped.
+  - server/scripts/generate-assets.js: added bespoke accessory silhouettes
+    (beanie, crossbody, socks) and 3 new SVG flat-lays (vermilion-beanie.svg,
+    kantha-crossbody.svg, turmeric-crew-socks.svg).
+  - server/seed.js: added MORE_APPAREL_PRODUCTS (16 new garments from code.html,
+    exact names/categories/hex/ratings, BDT price = reference USD x 120):
+    tops: Marigold Peel Tee, Saffron Kantha Vest, Plum Peel Crewneck, Mint Camp Shirt
+    bottoms: Berry Carpenter Denim, Cobalt Track Pants, Charcoal Parachutes,
+             Olive Utility Skirt, Terracotta Shorts
+    footwear: Terracotta Slip-Ons, Indigo High Boots, Saffron Street Clogs
+    accessories: Kantha Bucket Hat, Vermilion Beanie, Kantha Crossbody, Turmeric Crew Socks
+  - package.json: gen:assets runs both generate-assets.js and extract-more-apparels.js;
+    added `npm run extract:apparels`.
+  - server/scripts/smoke.js: catalog assertion updated 20 -> 36 products.
+  - Live DB re-seeded with `npm run seed -- --force` (36 SKUs, 9 users, 38 orders).
+
+Verification:
+  - npm run build: 0 errors; npm run test:smoke: 80/80; npm audit: 0 vulnerabilities.
+  - All 36 product images served HTTP 200 with non-blank content via :5173.
+  - Category breakdown: 12 tops, 11 bottoms, 6 footwear, 7 accessories.
+
+NO PENDING TASKS.

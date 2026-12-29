@@ -1,0 +1,90 @@
+# Project Brief: KolarKhosha (Gen-Z Fashion & Apparel E-Commerce Platform)
+
+You are building **KolarKhosha**, a desktop-first (yet responsive) e-commerce clothing website tailored to the Gen-Z community. 
+
+**Design & Vibe (Strict Adherence to `References/`):**
+Design and build the entire website to match the exact style, fonts, colors, layout, and component language defined in the `References/` folder (`References/kolarkhosha_design_system.md`, plus the `code.html`, `screen.png`, and `images/` assets across `storefront_outfit_generator/`, `color_harmony_outfit_studio/`, `product_catalog_filters/`, and `seller_admin_dashboard/`):
+- **Aesthetic ("KolarKhosha Craft & Pop"):** Tactile Gen-Z streetwear blended with Bangla Nokshi Kantha embroidery craft and a playful banana-peel motif—an independent zine-meets-atelier feel. Light mode by default (dark mode only as a secondary token reference).
+- **Exact Color Palette:**
+  - **Surface & Cotton Base:** `#FDF9F3` (`surface-container-low` `#F7F3ED`, `surface-container` `#F1EDE7`, `surface-container-lowest` `#FFFFFF`)
+  - **Ink & Borders:** `#1C1C18` (`ink-border` / `on-background`), secondary muted text `#59413C` (`on-surface-variant`)
+  - **Primary (Kantha Vermilion):** `#96230E` (container `#B83B24`, tint `#FEDBD4`)
+  - **Secondary / Accent (Turmeric Peel):** `#F59E0B` / `#FEA619` (text `#855300`)
+  - **Tertiary (Kantha Indigo):** `#00547A` (container `#006D9D`)
+  - **Status:** Success `#15803D`, Warning `#B45309`, Error `#BA1A1A`
+- **Exact Typography:**
+  - **Display & Headlines:** `Unbounded` (600/700 weight, tight negative tracking)
+  - **Body & UI Labels:** `Inter` (400 body, 600 semibold labels/CTAs)
+  - **Hex Codes, Stock & Order IDs:** `IBM Plex Mono` (500 weight, uppercase hex tags like `#B83B24`, `tabular-nums`)
+- **Borders, Shadows, Shapes & Layout:**
+  - Tactile `2px` solid `#1C1C18` ink borders and crisp offset hard shadows (`4px 4px 0 0 #1C1C18`) on primary cards and CTAs—never use blurry drop shadows or `backdrop-blur`.
+  - `16px` (`rounded-lg`) card/panel radius, `9999px` (`rounded-full`) pill buttons, navbars, and filter chips, and `8px`–`12px` concentric inner thumbnail corners; `1360px` max-width 12-column grid (`24px` gutters, `32px` margins).
+- **Reference Screens & Imagery:** Copy the exact layout structure and visual treatment from the `References/` screens (top pill nav with `Storefront`, `Outfit Studio`, `Catalog`, `Seller Hub`, plus `Orders`, chat, profile, and `Bag` actions; Storefront hero + Live Fit Matcher + Seller Hub callout + *Fresh off the Loom* grid; Outfit Studio 2-step matcher; Catalog sidebar filters; Seller & Admin Studio sidebar + KPI cards + inventory table), reusing the product and hero imagery from `References/*/images/`.
+- **Clothing Options:** Streetwear, Kantha-stitched overshirts, turmeric jackets, forest hoodies, indigo cargo pants, ecru trousers, sneakers, and Nokshi tote bags.
+
+**Headline Feature — "FitBuilder" Color-Harmony Outfit Engine:**
+- Instead of only browsing isolated items, users can select a base product from the catalog **or** upload a photo of a clothing item they already own.
+- A **color-harmony engine** extracts the dominant hex color from the item (e.g., via canvas pixel sampling / ColorThief / k-means) and recommends matching **bottoms, shoes, and accessories** using real color theory modes: **Complementary**, **Analogous**, and **Monochrome**.
+- Users can add the entire generated outfit to their cart in one click or swap individual pieces.
+
+**Functional Requirements:**
+1. **User Accounts:** Register, log in, and manage profiles with role-based access control (**Customer** and **Admin/Seller**).
+2. **Product Catalog:** Browse, search, and filter by category, price, and rating.
+3. **Shopping Cart:** Add/remove items, update quantities, and view dynamic total cost.
+4. **Checkout & Payment:** Shipping details form and secure online payment flow (simulated/sandbox integration acceptable if no live API keys are provided).
+5. **Order Tracking:** View past orders and track current delivery status (e.g., Placed → Packed → Shipped → Delivered).
+6. **Product Management (Admin/Seller):** Add, edit, or delete products and manage inventory/stock.
+7. **Real-Time Messaging Service:** Live chat between buyers and sellers/customer support for product inquiries and order assistance.
+
+**Non-Functional Requirements:**
+- **Performance:** Fast page loads (<2s), optimized assets, and efficient queries.
+- **Security:** Password hashing (bcrypt/argon2), secure session/JWT handling, HTTPS-ready config, and input validation.
+- **Usability:** Clean, intuitive desktop-first layout that degrades gracefully on mobile.
+- **Reliability:** Proper error handling, graceful fallbacks, and database backup/seed scripts.
+- **Scalability:** Modular, clean architecture ready to grow in users and catalog size.
+
+---
+
+## Execution Workflow (Strict Phased Approach)
+
+Follow these 4 phases sequentially. **Do NOT skip ahead to coding until earlier phases are approved.**
+
+### Phase 1: Planning & Questioning (`/grill-me`)
+Before writing a single line of application code, run `/grill-me` to interrogate the requirements and eliminate ambiguity or hallucinations. Ask concise, high-impact questions covering:
+- **Brand & Visuals:** Exact color palette hex preferences, dark vs. light default mode, and whether to use placeholder/mock fashion imagery or generate/fetch assets.
+- **Headline Feature Scope:** Client-side color extraction (HTML5 Canvas) vs. server-side processing, and how uploaded user photos should be stored (local disk, in-memory, or cloud stub).
+- **Payments & Messaging:** Whether to build a mock checkout/payment gateway vs. Stripe test mode, and WebSockets (Socket.io) vs. polling/SSE for real-time chat.
+- **Data & Auth:** Database preference (SQLite/PostgreSQL/MongoDB), seed data volume, and default Admin/Customer test credentials.
+
+*Wait for my answers before proceeding to Phase 2.*
+
+### Phase 2: Full-Stack Checklist & Stack Recommendations
+Based on Phase 1 answers:
+1. Present **3 distinct full-stack alternatives** (e.g., Next.js Full-Stack, React + Node/Express, or FastAPI + React/Vite) with a concise comparison table covering **pros, cons, real-time chat support, color-extraction ease, and local setup speed**.
+2. Once I pick a stack (or confirm your top recommendation), generate a complete, actionable **Full-Stack Build Checklist** broken down into:
+   - Project Setup & Design System (fonts, colors, layout shell)
+   - Database Schema & Seed Data (Users, Products with hex tags, Orders, Cart, Messages)
+   - Auth & RBAC Middleware
+   - Product Catalog, Search & Filters
+   - **FitBuilder** Color-Harmony Engine (image upload + hex extraction + color theory matcher)
+   - Cart, Checkout & Order Tracking
+   - Admin/Seller Inventory Dashboard
+   - Real-Time Buyer–Seller Chat
+   - Security, Error Handling & Verification Tests
+
+*Wait for my confirmation of the stack and checklist before starting Phase 3.*
+
+### Phase 3: Build
+Execute the approved checklist step-by-step:
+- Scaffold the project cleanly with modular folders and environment variables (`.env.example`).
+- Implement real working logic for all core flows—especially the **color-harmony hex extraction and matching algorithm** (ensure catalog seed items have accurate dominant hex colors so recommendations genuinely match).
+- Include realistic Gen-Z fashion seed data, a default **Admin** account, and a default **Customer** account.
+- Verify that the frontend, backend, database, and WebSocket/real-time chat compile and run with **zero console or build errors**.
+- Test key user journeys (login, search/filter, FitBuilder upload & match, cart/checkout, order tracking, admin CRUD, and chat).
+
+### Phase 4: Launch & Handover
+Once the build is verified and running locally:
+1. Start the development server(s).
+2. Provide the exact **`localhost` URL(s)** to access the site (plus any API docs/admin dashboard route).
+3. List the **seeded test credentials** (Customer & Admin) so I can immediately test every role.
+4. Provide a brief summary of what was built and any commands needed to restart the app or re-seed the database.

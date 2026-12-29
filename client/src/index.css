@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: #FDF9F3; color: #1C1C18; }
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+  }
+  ::selection { background: #FEA619; color: #1C1C18; }
+}
+
+@layer components {
+  .kk-card {
+    @apply rounded-lg bg-light-surface-container-lowest border-2 border-ink-border shadow-[4px_4px_0_0_#1C1C18];
+  }
+  .kk-card-hover {
+    @apply transition-transform duration-state-change ease-state-change hover:-translate-x-0.5 hover:-translate-y-0.5;
+  }
+  .kk-btn-primary {
+    @apply inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary border-2 border-ink-border shadow-[4px_4px_0_0_#1C1C18] hover:bg-light-primary-container font-label text-label-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .kk-btn-pill {
+    @apply inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border font-label text-label-md hover:bg-light-secondary-container transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .kk-input {
+    @apply w-full px-3 py-2.5 rounded-lg bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border font-body text-body-md focus:outline-none focus:ring-2 focus:ring-accent placeholder:text-light-outline;
+  }
+  .kk-hex {
+    @apply font-mono text-mono-sm uppercase tracking-wide;
+  }
+}
+
+input[type='range'] { accent-color: #96230E; }
